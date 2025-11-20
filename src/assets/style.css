@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Custom basics (manual classes to avoid Tailwind unknown utility errors) */
+:root {
+	--coffee-dark:#3d220b;
+	--coffee-brown:#5c3a17;
+	--coffee-gold:#c6a662;
+	--coffee-cream:#f5ebdd;
+	--coffee-light:#fdf8f3;
+}
+body {
+	background-color:var(--coffee-light);
+	color:var(--coffee-dark);
+	font-family:Inter,system-ui,sans-serif;
+	-webkit-font-smoothing:antialiased;
+}
+
+.text-coffee-dark{color:var(--coffee-dark);} .text-coffee-cream{color:var(--coffee-cream);} .text-coffee-gold{color:var(--coffee-gold);} .text-coffee-brown{color:var(--coffee-brown);} 
+
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;border-radius:.375rem;background-color:var(--coffee-gold);padding:.5rem 1.25rem;font-size:.875rem;font-weight:500;color:var(--coffee-dark);box-shadow:0 2px 6px -1px rgba(0,0,0,.15);transition:all .3s ease;} 
+.btn-primary:hover{background-color:#b8954f;box-shadow:0 4px 12px -2px rgba(0,0,0,.25);}
+.btn-hover-lift{transition:all .3s ease;}
+.btn-hover-lift:hover{transform:translateY(-2px);box-shadow:0 6px 16px -4px rgba(0,0,0,.2);}
+.card{border-radius:.75rem;background:#fff;box-shadow:0 2px 8px -2px rgba(0,0,0,.08);border:1px solid rgba(245,235,221,.6);overflow:hidden;transition:.25s;}
+.card:hover{box-shadow:0 6px 20px -4px rgba(0,0,0,.12);} 
+.section-title{font-size:1.75rem;line-height:1.2;font-weight:600;letter-spacing:.02em;margin-bottom:1.5rem;color:var(--coffee-dark);} @media (min-width:768px){.section-title{font-size:2rem;}}
+.muted{font-size:.8125rem;color:rgba(92,58,23,.7);} 
+
+/* Utility extension */
+.grid-auto-fill{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+.animate-fade-in{animation:fadeIn 0.6s ease-out forwards;opacity:0;}
+.animate-fade-in-delay{animation:fadeIn 0.6s ease-out 0.2s forwards;opacity:0;}
+.animate-slide-up{animation:slideUp 0.6s ease-out forwards;opacity:0;}
+.animate-fade-in-up{animation:fadeInUp 0.8s ease-out forwards;opacity:0;}
+
+.fade-enter-active,.fade-leave-active{transition:opacity .3s ease;}
+.fade-enter-from,.fade-leave-to{opacity:0;}
